@@ -1,0 +1,12 @@
+---
+const { theme = 'technology', compact = false, title = 'TechByss' } = Astro.props;
+const themes = ['apps', 'mobile', 'pc', 'technology', 'security', 'gadgets', 'internet', 'ai'];
+const safeTheme = themes.includes(theme) ? theme : 'technology';
+---
+<div class={`tech-illustration theme-${safeTheme} ${compact ? 'is-compact' : ''}`} role="img" aria-label={`${title} विषय की सजावटी टेक्नोलॉजी illustration`}>
+  <div class="illustration-orbit orbit-one"></div>
+  <div class="illustration-orbit orbit-two"></div>
+  <div class="illustration-core"><span>{safeTheme === 'security' ? '✓' : safeTheme === 'ai' ? 'AI' : safeTheme === 'pc' ? '⌘' : safeTheme === 'apps' ? '▣' : safeTheme === 'gadgets' ? '▤' : safeTheme === 'internet' ? '◎' : safeTheme === 'mobile' ? '◉' : '◇'}</span></div>
+  <div class="illustration-label">TECHBYSS <i>•</i> LEARN</div>
+  <div class="illustration-grid"></div>
+</div>

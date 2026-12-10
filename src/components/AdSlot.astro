@@ -1,0 +1,12 @@
+---
+import { ads } from '../config/ads';
+const { slot = 'articleTop' } = Astro.props as { slot?: keyof typeof ads.slots };
+const config = ads.slots[slot];
+const show = ads.enabled && config?.enabled && Boolean(config.html?.trim());
+---
+{show && (
+  <aside class="ad-slot" aria-label="विज्ञापन">
+    <span class="ad-slot__label">{config.label}</span>
+    <div class="ad-slot__content" set:html={config.html} />
+  </aside>
+)}

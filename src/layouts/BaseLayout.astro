@@ -1,0 +1,51 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { site } from '../config/site';
+import '../styles/global.css';
+const {
+  title = site.name,
+  description = site.description,
+  canonical = Astro.url.pathname,
+  ogImage = site.defaultOgImage,
+  noindex = false,
+  article = false,
+} = Astro.props;
+const canonicalUrl = new URL(canonical, site.url).toString();
+const fullTitle = title === site.name ? `${site.name} – ${site.tagline}` : `${title} | ${site.name}`;
+---
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080b16" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href="/rss.xml" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="hi_IN" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL(ogImage, site.url).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, site.url).toString()} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
+    <Header />
+    <AdSlot slot="header" />
+    <main id="main-content"><slot /></main>
+    <Footer />
+  </body>
+</html>

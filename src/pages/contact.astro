@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+<BaseLayout title="संपर्क करें" description="TechByss से संपर्क करने के तरीके।">
+  <section class="page-hero shell"><span class="eyebrow">Contact</span><h1>हमसे संपर्क करें</h1><p>सुझाव, सुधार, तकनीकी त्रुटि या कॉपीराइट संबंधी सूचना भेजें।</p></section>
+  <section class="section shell"><div class="legal-card"><h2>ईमेल</h2>{site.contactEmail ? <p>हमें <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> पर लिखें।</p> : <p>संपर्क ईमेल अभी सेट नहीं किया गया है। वेबसाइट चलाने से पहले <code>src/config/site.ts</code> में <code>contactEmail</code> जोड़ें।</p>}<p>कृपया संदेश में संबंधित पेज का URL और समस्या का संक्षिप्त विवरण लिखें।</p></div></section>
+</BaseLayout>

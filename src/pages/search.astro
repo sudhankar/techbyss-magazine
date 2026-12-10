@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="लेख खोजें" description="TechByss के हिंदी टेक्नोलॉजी लेख खोजें।" noindex>
+  <section class="page-hero shell"><span class="eyebrow">Search TechByss</span><h1>क्या सीखना चाहते हैं?</h1><p>लेख के शीर्षक, विषय या टैग से खोजें।</p></section>
+  <section class="section shell"><div class="search-panel"><form class="search-form" id="search-form"><input type="search" id="search-input" placeholder="जैसे: Android, पासवर्ड, AI…" aria-label="खोज शब्द" /><button class="button button-primary" type="submit">खोजें</button></form><div id="search-status" aria-live="polite">लेख खोजने के लिए शब्द लिखें।</div><div class="search-results" id="search-results"></div></div></section>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#search-form');
+  const input = document.querySelector<HTMLInputElement>('#search-input');
+  const results = document.querySelector<HTMLDivElement>('#search-results');
+  const status = document.querySelector<HTMLDivElement>('#search-status');
+  let index = [];
+  fetch('/search-index.json').then((r) => r.json()).then((data) => { index = data; }).catch(() => { status.textContent = 'खोज सूची अभी उपलब्ध नहीं है।'; });
+  if (!form || !input || !results || !status) throw new Error('Search UI is incomplete.');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const q = input.value.trim().toLocaleLowerCase('hi-IN');
+    results.replaceChildren();
+    if (!q) { status.textContent = 'कृपया खोजने के लिए कोई शब्द लिखें।'; return; }
+    const matches = index.filter((item) => [item.title,item.description,item.category,...item.tags].join(' ').toLocaleLowerCase('hi-IN').includes(q));
+    status.textContent = `${matches.length} परिणाम मिले।`;
+    if (!matches.length) { const empty = document.createElement('p'); empty.textContent = 'इस शब्द से कोई लेख नहीं मिला। दूसरे शब्द से खोजें।'; results.append(empty); }
+    for (const item of matches) {
+      const card = document.createElement('article'); card.className = 'search-result';
+      const heading = document.createElement('h2'); const link = document.createElement('a'); link.href = item.url; link.textContent = item.title; heading.append(link);
+      const category = document.createElement('small'); category.textContent = item.category;
+      const desc = document.createElement('p'); desc.textContent = item.description;
+      card.append(category, heading, desc); results.append(card);
+    }
+  });
+</script>

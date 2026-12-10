@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Illustration from '../components/Illustration.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+import { categories } from '../config/categories';
+const articles = (await getCollection('articles')).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const featured = articles[0];
+const categoryEntries = Object.entries(categories);
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <span class="eyebrow">Hindi technology learning</span>
+        <h1>डिजिटल दुनिया को <span>आसान भाषा</span> में समझें।</h1>
+        <p>मोबाइल, कंप्यूटर, इंटरनेट, AI और साइबर सुरक्षा की उपयोगी शिक्षा—बिना कठिन शब्दों और बिना अनावश्यक उलझन के।</p>
+        <div class="hero-actions"><a class="button button-primary" href="#latest">नए लेख पढ़ें <span>↗</span></a><a class="button button-secondary" href="/search/">विषय खोजें</a></div>
+      </div>
+      <div class="hero-art"><Illustration theme="technology" title="टेक्नोलॉजी शिक्षा" /></div>
+    </div>
+  </section>
+  <div class="shell"><AdSlot slot="homeAfterHero" /></div>
+  <section class="section shell">
+    <div class="section-heading"><div><span class="eyebrow">Explore topics</span><h2>अपनी पसंद का विषय चुनें</h2><p>बुनियादी जानकारी से लेकर व्यावहारिक ट्यूटोरियल तक।</p></div></div>
+    <div class="category-grid">
+      {categoryEntries.map(([slug, category]) => <a class="category-card" href={`/${slug}/`}><span class="category-symbol">{category.icon}</span><strong>{category.title}</strong><small>{category.description}</small></a>)}
+    </div>
+  </section>
+  <section class="section shell" id="latest">
+    <div class="section-heading"><div><span class="eyebrow">Fresh learning</span><h2>नए लेख</h2><p>TechByss पर प्रकाशित मौलिक हिंदी गाइड और ट्यूटोरियल।</p></div><a class="text-link" href="/search/">सभी लेख खोजें ↗</a></div>
+    {articles.length ? <div class="article-grid">{articles.slice(0,9).map((article) => <ArticleCard article={article} />)}</div> : <div class="empty-state">लेख जल्द जोड़े जाएँगे।</div>}
+  </section>
+  <section class="shell"><div class="trust-strip"><div><strong>सीखना सबका अधिकार है।</strong><p>TechByss का उद्देश्य सरल हिंदी में उपयोगी डिजिटल शिक्षा उपलब्ध कराना है।</p></div><a class="button button-secondary" href="/about/">हमारे उद्देश्य के बारे में</a></div></section>
+</BaseLayout>

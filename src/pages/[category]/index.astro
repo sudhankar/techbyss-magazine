@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { categories } from '../../config/categories';
+import { getCollection } from 'astro:content';
+export function getStaticPaths() {
+  return Object.keys(categories).map((category) => ({ params: { category } }));
+}
+const { category } = Astro.params;
+const categoryKey = category as keyof typeof categories;
+const info = categories[categoryKey];
+const articles = (await getCollection('articles', ({ data }) => data.category === category)).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title={info.title} description={info.description}>
+  <section class="page-hero shell"><div class="breadcrumbs"><a href="/">होम</a><span>›</span><span>{info.title}</span></div><span class="eyebrow">TechByss category</span><h1>{info.title}</h1><p>{info.description}</p></section>
+  <section class="section shell"><div class="section-heading"><div><h2>इस श्रेणी के लेख</h2><p>{articles.length} प्रकाशित लेख</p></div></div>
+    {articles.length ? <div class="article-grid">{articles.map((article) => <ArticleCard article={article} />)}</div> : <div class="empty-state">इस श्रेणी में लेख जल्द प्रकाशित किए जाएँगे।</div>}
+  </section>
+</BaseLayout>

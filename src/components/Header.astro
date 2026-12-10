@@ -1,0 +1,25 @@
+---
+import { navigation, site } from '../config/site';
+---
+<header class="site-header">
+  <div class="header-inner shell">
+    <a class="brand" href="/" aria-label={`${site.name} होम`}>
+      <span class="brand-mark">T<span>B</span></span>
+      <span class="brand-copy"><strong>TechByss</strong><small>सीखें • समझें • आगे बढ़ें</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="मेन्यू खोलें"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="मुख्य नेविगेशन">
+      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a class="nav-search" href="/search/" aria-label="खोजें">⌕</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#primary-nav');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    nav?.classList.toggle('is-open', !expanded);
+  });
+</script>

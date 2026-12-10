@@ -1,0 +1,13 @@
+---
+import { footerLinks, site } from '../config/site';
+---
+<footer class="site-footer">
+  <div class="shell footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/"><span class="brand-mark">T<span>B</span></span><span class="brand-copy"><strong>TechByss</strong><small>सीखें • समझें • आगे बढ़ें</small></span></a>
+      <p>तकनीक की उपयोगी और आसान हिंदी शिक्षा—ताकि डिजिटल दुनिया में हर कोई आत्मविश्वास से आगे बढ़ सके।</p>
+    </div>
+    <div class="footer-links"><h2>जरूरी लिंक</h2><div>{footerLinks.map((item) => <a href={item.href}>{item.label}</a>)}</div></div>
+  </div>
+  <div class="shell footer-bottom"><p>{site.copyright}</p><p>मुफ्त शिक्षा के उद्देश्य से बनाया गया।</p></div>
+</footer>

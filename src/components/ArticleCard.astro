@@ -1,0 +1,19 @@
+---
+import { categories } from '../config/categories';
+import Illustration from './Illustration.astro';
+const { article } = Astro.props;
+const category = categories[article.data.category];
+const href = `/${article.data.category}/${article.id.split('/').pop()}/`;
+---
+<article class="article-card">
+  <a class="article-card__visual" href={href} aria-label={`${article.data.title} पढ़ें`}>
+    <Illustration theme={article.data.illustration || category.theme} compact title={article.data.title} />
+    <span class="article-card__category">{category.title}</span>
+  </a>
+  <div class="article-card__body">
+    <div class="article-meta"><time datetime={article.data.pubDate.toISOString()}>{article.data.pubDate.toLocaleDateString('hi-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time><span>·</span><span>{article.data.readingTime} मिनट</span></div>
+    <h3><a href={href}>{article.data.title}</a></h3>
+    <p>{article.data.description}</p>
+    <a class="read-link" href={href}>पूरा पढ़ें <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
